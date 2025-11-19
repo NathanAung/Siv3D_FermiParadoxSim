@@ -108,9 +108,9 @@ void Main() {
 
                 auto tryAttack = [&](Civilization& attacker, Civilization& defender, double chance) {
                     if (chance >= 100.0 || chance >= Random(0.0, 100.0)) {
+						attacker.radius += defender.radius; // gain radius
                         defender.radius = 0.0;
                         defender.alive = false;
-                        attacker.radius += defender.radius; // gain radius
                     }
                 };
 
